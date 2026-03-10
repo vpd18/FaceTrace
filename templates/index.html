@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceTrace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            
+            <h1>FaceTrace</h1>
+        </div>
+        <div class="main-layout">
+            <div class="left-column">
+                <div class="camera-section">
+                    <h2>Camera Feed</h2>
+                    <div class="video-container" style="position: relative;">
+                        <video id="video-feed" autoplay playsinline></video>
+                        <div id="status-message" class="status-message" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-column">
+                <div class="attendance-section">
+                    <h2>Attendance Controls</h2>
+                    <div class="attendance-buttons">
+                        <button id="start-attendance-btn">Start Attendance</button>
+                        <button id="stop-attendance-btn" disabled>Stop Attendance</button>
+                        <button id="view-history-btn">View History</button>
+                        <button id="export-attendance-btn">Export Attendance</button>
+                    </div>
+                </div>
+                <div class="navigation-section">
+                    <h2>Navigation</h2>
+                    <div class="navigation-buttons">
+                        <button id="register-user-btn">Register User</button>
+                        <button id="manage-users-btn">Manage Users</button>
+                    </div>
+                </div>
+                <div class="users-section">
+                    <h2>Registered Users</h2>
+                    <ul id="user-list"></ul>
+                </div>
+            </div>
+        </div>
+        <div id="tick-overlay" class="tick-overlay">
+            <svg class="tick" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                <circle class="tick-circle" cx="26" cy="26" r="25"/>
+                <path class="tick-check" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+        </div>
+        <div id="history-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2>Attendance History</h2>
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Roll Number</th>
+                            <th>Time</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        <div id="manage-users-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2>Manage Users</h2>
+                <table id="users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        <!-- User Recognition Modal -->
+        <div id="user-recognition-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>User Recognized</h2>
+                <p><strong>Name:</strong> <span id="recognized-name"></span></p>
+                <p><strong>Roll Number:</strong> <span id="recognized-roll"></span></p>
+                <p><strong>Department:</strong> <span id="recognized-department"></span></p>
+                <p><strong>Role:</strong> <span id="recognized-role"></span></p>
+                <p><strong>Attendance Percentage:</strong> <span id="recognized-attendance-percentage" class="clickable"></span></p>
+                <table id="user-history-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        <div id="attendance-breakdown-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2>Monthly Attendance Breakdown</h2>
+                <div id="attendance-calendar"></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
